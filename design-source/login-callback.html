@@ -65,7 +65,7 @@
 <script>
   (function () {
     // Custom scheme handoff. Preserve BOTH the query string and the hash fragment,
-    // since Supabase magic-link / OAuth tokens may arrive in either.
+    // since a sign-in provider's result may arrive in either.
     var APP_SCHEME = "in.mytechbytes.docsbuddy://login-callback";
     // Placeholder — replace with your live Play Store listing URL once published.
     var PLAY_URL = "https://play.google.com/store/apps/details?id=in.mytechbytes.docsbuddy";
