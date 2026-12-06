@@ -1,5 +1,5 @@
 // Auth bridge: hand the browser back to the installed app via the custom scheme,
-// preserving BOTH the query string and the hash (Supabase puts tokens in either).
+// preserving BOTH the query string and the hash (a sign-in provider may put its result in either).
 // Config comes from data-* attributes so the page stays data-driven from site.json.
 const root = document.querySelector("[data-login-callback]");
 

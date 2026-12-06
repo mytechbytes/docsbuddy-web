@@ -108,18 +108,19 @@ For each one the server must return:
 
 ## How the auth bridge works
 
-Supabase auth flows redirect the browser to
+Links that send a person back to the app (such as an email link) can point the browser to
 `https://docsbuddy.mytechbytes.in/login-callback`. That page (`login-callback.js`):
 
 1. Reconstructs the deep link, preserving **both** the query string and the URL
-   hash (Supabase puts tokens in either):
+   hash (a result may arrive in either):
    `in.mytechbytes.docsbuddy://login-callback` + `location.search` + `location.hash`.
 2. Auto-redirects to that custom scheme to hand control back to the installed app.
 3. Shows an "Opening DocsBuddy…" state with manual **Open the app** and
    **Get it on Google Play** fallbacks.
 
-In Supabase, add `https://docsbuddy.mytechbytes.in/login-callback` to
-**Authentication → URL Configuration → Redirect URLs**.
+The app's own browser sign-in (Google, Microsoft) returns straight to the custom scheme through the DocsBuddy server
+(`APP_REDIRECT_URIS`), so it does not pass through this page; the page remains the App Link and the fallback for links
+opened in a browser.
 
 ## Verifying after deploy
 
